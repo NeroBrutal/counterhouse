@@ -36,6 +36,11 @@ jobs:
       - run: npm run new:module -- sample "Sample" "نموذج"
       - run: npm run build:server
       - run: npm run check
+      # The storage tests read .env and use the storage of docker-compose.yml, as after ./setup. Only that part is started.
+      - name: Start the file storage
+        run: |
+          sed -E 's/^([A-Z_]+_(PASSWORD|SECRET|KEY))=$/\1=only-for-this-run/' .env.example > .env
+          docker compose up --detach --wait storage
       - run: npm run test:integration
       - run: npm run build:web
 
