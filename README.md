@@ -79,6 +79,7 @@ own servers and work through the API with the permissions a store approves (Phas
 | `apps/dashboard`  | The dashboard. It finds the modules' screens by itself                       |
 | `apps/storefront` | An example website. Copy it, or build your own on the same API               |
 | `examples/`       | An agent that uses the API, and a delivery service on its own server         |
+| `skills/`         | [Skills](docs/connect-agents.md#give-it-a-skill) for AI agents               |
 | `infra/`          | The Docker image and the sign-in service's settings                          |
 
 Built with TypeScript, NestJS, PostgreSQL with row-level security, Drizzle, Redis, Keycloak, Astro and React.

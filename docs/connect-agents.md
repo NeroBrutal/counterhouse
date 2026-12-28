@@ -229,6 +229,24 @@ can the Claude and OpenAI APIs behind an app of your own.
 
 From a terminal, `examples/agents/tools.sh` and `node examples/agents/store.ts` do the first step without an agent.
 
+## Give it a skill
+
+A skill is a folder of instructions that teaches an agent one job. The ones in [`skills/`](../skills) are free, and use
+the store's own tools once it is connected:
+
+| Skill                                         | What it does                                                                                                                          |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [`tax-return`](../skills/tax-return/SKILL.md) | Checks a VAT or GST return (UAE, Saudi Arabia, India): what is missing, what blocks filing, and the figures to file. It files nothing |
+
+For Claude Code, run this in the repository's folder, then ask "check my VAT return" or type `/tax-return`:
+
+```sh
+mkdir -p ~/.claude/skills && cp -R skills/tax-return ~/.claude/skills/
+```
+
+For Codex, copy it to `~/.agents/skills/` instead. Other agents that read `SKILL.md` files say in their own guides where
+the folder goes. A key with the **Viewer** role is enough for the skill to check a return.
+
 ## When it does not connect
 
 | What you see                                      | Why                                                                                                                                                                                                               |
