@@ -279,6 +279,8 @@ they become the API, the dashboard's actions and an agent's tools at the same ti
       connector: the person signs in, picks a role (the store is the one whose address the app was given), and the
       agent gets a key that works like any other; refresh tokens work once, a reused one stops the key
       ([docs/agents.md](docs/agents.md#signing-in-oauth))
+- [x] 4.12 Skills: free instructions that teach an agent one job in a store, in `skills/`. The first, `tax-return`,
+      checks a VAT or GST return and files nothing ([docs/connect-agents.md](docs/connect-agents.md#give-it-a-skill))
 
 **Done when** an agent connected with one key answers questions and makes changes in every module, within its role,
 and every change shows in the audit log.
