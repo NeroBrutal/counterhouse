@@ -1,7 +1,8 @@
 # Boxes by country
 
 Read only the part for the return's `scheme`. This says how Counterhouse fills each form, not what the law is. The
-authorities' documents behind it are listed in `docs/tax.md` in the Counterhouse repository.
+authorities' documents behind it are listed in
+[the Counterhouse tax guide](https://github.com/NeroBrutal/counterhouse/blob/main/docs/tax.md).
 
 ## `ae_vat`: UAE, VAT 201
 

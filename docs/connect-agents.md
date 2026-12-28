@@ -231,21 +231,30 @@ From a terminal, `examples/agents/tools.sh` and `node examples/agents/store.ts` 
 
 ## Give it a skill
 
-A skill is a folder of instructions that teaches an agent one job. The ones in [`skills/`](../skills) are free, and use
-the store's own tools once it is connected:
+A skill is a folder of instructions that teaches an agent how to do a job well. Counterhouse has one, free, in
+[`skills/counterhouse`](../skills/counterhouse/SKILL.md). It uses the store's own tools once the store is connected:
 
-| Skill                                         | What it does                                                                                                                          |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| [`tax-return`](../skills/tax-return/SKILL.md) | Checks a VAT or GST return (UAE, Saudi Arabia, India): what is missing, what blocks filing, and the figures to file. It files nothing |
+| Ask                               | What it does                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| "Who owes me money?"              | Lists overdue invoices, checks for payments already in the bank, and drafts reminders. It sends nothing |
+| "Go through my bank lines"        | Checks each suggested match and explains the rest. You approve every match                              |
+| "Is November ready to close?"     | Finds drafts, bank lines left to match, missing costs and odd figures                                   |
+| "What is wrong with my products?" | Finds missing names, texts, translations, pictures and prices, and fixes the ones you agree to          |
+| "How did yesterday go?"           | Sales, orders and best sellers, and what needs doing today                                              |
+| "Check my VAT return"             | UAE, Saudi Arabia and India: what is missing, what blocks filing, the figures to file. It files nothing |
 
-For Claude Code, run this in the repository's folder, then ask "check my VAT return" or type `/tax-return`:
+For Claude Code, run this in the repository's folder, then ask in your own words or type `/counterhouse`:
 
 ```sh
-mkdir -p ~/.claude/skills && cp -R skills/tax-return ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -R skills/counterhouse ~/.claude/skills/
 ```
 
 For Codex, copy it to `~/.agents/skills/` instead. Other agents that read `SKILL.md` files say in their own guides where
-the folder goes. A key with the **Viewer** role is enough for the skill to check a return.
+the folder goes. A key with the **Viewer** role is enough for everything that only reads; changes need a role that has
+them, and those that move money or cannot be undone wait for a person's approval, unless the key was allowed to skip it.
+
+It takes the place of the earlier `tax-return` skill. If you installed that one, remove its folder:
+`rm -r ~/.claude/skills/tax-return`.
 
 ## When it does not connect
 
